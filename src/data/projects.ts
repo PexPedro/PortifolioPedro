@@ -56,7 +56,7 @@ export const PROJECTS: VideoProject[] = [
     category: "Long-form",
     description: "Fast-paced YouTube breakdown with visual callouts.",
     videoUrl: "https://www.youtube.com/embed/YHZOzmZqQyM",
-    tools: ["Premiere Pro"],
+    tools: ["DaVinci Resolve"],
     metric: "16:9 • Long-form",
   },
   {
