@@ -21,6 +21,11 @@ import {
 
 const CATEGORIES: ProjectCategory[] = ["All", "Long-form", "Short-form"];
 
+function getYoutubeThumbnail(embedUrl: string) {
+  const id = embedUrl.split("/embed/")[1]?.split("?")[0];
+  return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : "";
+}
+
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [selectedProject, setSelectedProject] = useState<VideoProject | null>(
@@ -168,7 +173,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Long-form Grid (6 Horizontal) */}
+          {/* Long-form Grid (5 Horizontal) */}
           {longFormProjects.length > 0 && (
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {longFormProjects.map((project, idx) => (
@@ -178,14 +183,19 @@ export default function Home() {
                   className="group flex flex-col overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-900/40 text-left transition hover:border-zinc-600 hover:bg-zinc-900/80"
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-zinc-900">
-                    <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.06),_transparent_70%)]">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700 bg-zinc-950/80 text-zinc-100 transition group-hover:scale-105 group-hover:bg-zinc-100 group-hover:text-zinc-950">
+                    <img
+                      src={getYoutubeThumbnail(project.videoUrl)}
+                      alt={project.title}
+                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/35 transition group-hover:bg-black/20">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-zinc-950/75 text-zinc-100 backdrop-blur-sm transition group-hover:scale-105 group-hover:bg-zinc-100 group-hover:text-zinc-950">
                         <Play className="h-4 w-4 translate-x-0.5 fill-current" />
                       </span>
-                      <span className="mt-3 text-[11px] font-medium tracking-wider text-zinc-500 uppercase">
-                        0{idx + 1} • 16:9
-                      </span>
                     </div>
+                    <span className="absolute bottom-2 right-2 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-medium tracking-wider text-zinc-200 uppercase backdrop-blur-sm">
+                      0{idx + 1} • 16:9
+                    </span>
                   </div>
 
                   <div className="flex flex-1 flex-col p-4">
@@ -230,14 +240,19 @@ export default function Home() {
                     className="group flex flex-col overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-900/40 text-left transition hover:border-zinc-600 hover:bg-zinc-900/80"
                   >
                     <div className="relative aspect-[9/12] w-full overflow-hidden bg-zinc-900">
-                      <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.06),_transparent_70%)]">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-700 bg-zinc-950/80 text-zinc-100 transition group-hover:scale-105 group-hover:bg-zinc-100 group-hover:text-zinc-950">
+                      <img
+                        src={getYoutubeThumbnail(project.videoUrl)}
+                        alt={project.title}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/35 transition group-hover:bg-black/20">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-zinc-950/75 text-zinc-100 backdrop-blur-sm transition group-hover:scale-105 group-hover:bg-zinc-100 group-hover:text-zinc-950">
                           <Play className="h-4 w-4 translate-x-0.5 fill-current" />
                         </span>
-                        <span className="mt-3 text-[11px] font-medium tracking-wider text-zinc-500 uppercase">
-                          9:16 • Vertical
-                        </span>
                       </div>
+                      <span className="absolute bottom-2 right-2 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-medium tracking-wider text-zinc-200 uppercase backdrop-blur-sm">
+                        9:16 • Vertical
+                      </span>
                     </div>
 
                     <div className="p-4">
@@ -377,9 +392,7 @@ export default function Home() {
 
       <footer className="border-t border-zinc-900 py-8">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 text-xs text-zinc-500">
-          <span>
-            © 2026 {PROFILE.name}
-          </span>
+          <span>© 2026 {PROFILE.name}</span>
           <span>{PROFILE.location}</span>
         </div>
       </footer>
